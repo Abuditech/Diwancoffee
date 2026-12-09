@@ -1343,7 +1343,7 @@
       font-size: 16px;
     }
 
-    /* Flat Full-Width 4-Tab Bottom Navigation */
+    /* Flat Full-Width 5-Tab Bottom Navigation */
     .bottom-nav-wrap { bottom: 0; padding: 0; }
     .bottom-nav {
       max-width: 100%;
@@ -1351,8 +1351,8 @@
       border-radius: 0;
       border: none;
       border-top: 1px solid var(--border);
-      grid-template-columns: repeat(4, 1fr);
-      padding: 4px 8px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 4px 4px;
       box-shadow: none;
     }
     .bnav-btn {
@@ -1542,26 +1542,34 @@
       </div>
     </section>
 
-    <!-- PAGE 3: ORDERS & LIVE STATUS TRACKER -->
+    <!-- PAGE 3: ORDERS -->
     <section class="tab-panel" id="tab-orders">
       <div class="container">
         <div class="page-head">
-          <h2 class="page-title" id="lbl-orders-head">Orders &amp; Status</h2>
+          <h2 class="page-title" id="lbl-orders-head">Your Orders</h2>
+        </div>
+        <div id="orders-root"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CHECK ORDER STATUS -->
+    <section class="tab-panel" id="tab-status">
+      <div class="container">
+        <div class="page-head">
+          <h2 class="page-title" id="lbl-status-head">Check Order Status</h2>
         </div>
         <div class="white-card">
-          <div style="font-size:13.5px;font-weight:900;margin-bottom:4px;" id="lbl-status-head">Check Order Status</div>
-          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;" id="lbl-status-sub">Enter your order number (e.g. DW-1042) to track live.</p>
+          <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:10px;" id="lbl-status-sub">Enter your order number (e.g. DW-1042) to track your order status anytime.</p>
           <div style="display:flex;gap:8px;">
             <input type="text" class="form-input" id="track-input" placeholder="DW-1042" style="text-transform:uppercase;font-weight:800;" />
             <button type="button" class="btn-accent" style="padding:0 18px;flex-shrink:0;" onclick="checkOrderStatus()" id="btn-track-go">Check</button>
           </div>
         </div>
         <div id="track-result"></div>
-        <div id="orders-root"></div>
       </div>
     </section>
 
-    <!-- PAGE 4: PROFILE -->
+    <!-- PAGE 5: PROFILE -->
     <section class="tab-panel" id="tab-profile">
       <div class="container">
         <div class="page-head">
@@ -1572,25 +1580,29 @@
     </section>
   </main>
 
-  <!-- 4-TAB BOTTOM NAVIGATION (MATCHING SCREENSHOT) -->
+  <!-- 5-TAB BOTTOM NAVIGATION (HOME, CART, ORDERS, STATUS, PROFILE) -->
   <div class="bottom-nav-wrap">
     <nav class="bottom-nav">
       <button type="button" class="bnav-btn active" data-nav="home" onclick="switchTab('home')">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
         <span id="bnav-home">Home</span>
       </button>
       <button type="button" class="bnav-btn" data-nav="cart" onclick="switchTab('cart')">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
         <span class="bnav-badge" id="bnav-cart-badge">0</span>
         <span id="bnav-cart">Cart</span>
       </button>
       <button type="button" class="bnav-btn" data-nav="orders" onclick="switchTab('orders')">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
         <span class="bnav-badge" id="bnav-orders-badge">0</span>
-        <span id="bnav-orders">Orders</span>
+        <span id="bnav-orders">Order</span>
+      </button>
+      <button type="button" class="bnav-btn" data-nav="status" onclick="switchTab('status')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span id="bnav-status">Status</span>
       </button>
       <button type="button" class="bnav-btn" data-nav="profile" onclick="switchTab('profile')">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
         <span id="bnav-profile">Profile</span>
       </button>
     </nav>
@@ -2071,13 +2083,13 @@
       document.getElementById("dnav-home").textContent = t("home");
       document.getElementById("dnav-cart").textContent = t("cart");
       document.getElementById("dnav-orders").textContent = t("order");
-      
+      document.getElementById("dnav-status").textContent = t("status");
       document.getElementById("dnav-profile").textContent = t("profile");
 
       document.getElementById("bnav-home").textContent = t("home");
       document.getElementById("bnav-cart").textContent = t("cart");
       document.getElementById("bnav-orders").textContent = t("order");
-      
+      document.getElementById("bnav-status").textContent = t("status");
       document.getElementById("bnav-profile").textContent = t("profile");
 
       document.getElementById("lbl-cat").textContent = t("categories");
@@ -2114,14 +2126,14 @@
     }
 
     function switchTab(name) {
-      if (name === "status") name = "orders";
       state.tab = name;
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
       document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.getAttribute("data-nav") === name));
       const st = document.getElementById("subpage-topbar");
       if (st) st.classList.toggle("show", name !== "home");
       if (name === "cart") renderCart();
-      if (name === "orders") { renderOrders(); renderRecentStatusShortcuts(); }
+      if (name === "orders") renderOrders();
+      if (name === "status") renderRecentStatusShortcuts();
       if (name === "profile") renderProfile();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -3114,9 +3126,11 @@
     function openEditAllModal() {
       openAppModal("🌐 Edit All (Master Settings • v9)", `
         <div class="white-card">
-          <strong style="font-size:13px;color:var(--accent-soft-text);">🔐 Change Owner Password</strong>
-          <p style="font-size:11.5px;color:var(--text-muted);margin:4px 0 10px;">Update your Firebase Owner login password directly from here.</p>
-          <div class="form-group"><label class="form-label">Current Password</label><input id="ea-cur-pw" type="password" class="form-input" placeholder="Enter current password" /></div>
+          <strong style="font-size:13px;color:var(--accent-soft-text);">🔐 Change Owner Email &amp; Password</strong>
+          <p style="font-size:11.5px;color:var(--text-muted);margin:4px 0 10px;">Update your Firebase Owner login email or password directly from here.</p>
+          <div class="form-group"><label class="form-label">Current Password (required)</label><input id="ea-cur-pw" type="password" class="form-input" placeholder="Enter current password" /></div>
+          <div class="form-group"><label class="form-label">New Email (optional)</label><input id="ea-new-email" type="email" class="form-input" placeholder="new-owner@email.com" /></div>
+          <button type="button" class="btn-outline full" style="margin-bottom:10px;" id="btn-change-email" onclick="changeOwnerEmail()">📧 Update Email</button>
           <div class="form-group"><label class="form-label">New Password (min 6 chars)</label><input id="ea-new-pw" type="password" class="form-input" placeholder="Enter new password" /></div>
           <button type="button" class="btn-outline full" id="btn-change-pw" onclick="changeOwnerPassword()">🔑 Update Password</button>
         </div>
@@ -3193,6 +3207,37 @@
       renderAll();
       closeAppModal();
       showToast("✓ All settings saved!");
+    }
+
+    async function changeOwnerEmail() {
+      const curPw = (document.getElementById("ea-cur-pw").value || "").trim();
+      const newEmail = (document.getElementById("ea-new-email").value || "").trim();
+      if (!curPw || !newEmail) { showToast("Enter current password & new email!"); return; }
+      const user = fbAuth && fbAuth.currentUser;
+      if (!user || !user.email) { showToast("Please sign in as Owner first!"); return; }
+
+      const btn = document.getElementById("btn-change-email");
+      if (btn) { btn.disabled = true; btn.textContent = "Updating..."; }
+      try {
+        const cred = firebase.auth.EmailAuthProvider.credential(user.email, curPw);
+        await user.reauthenticateWithCredential(cred);
+        try {
+          await user.updateEmail(newEmail);
+          showToast("✓ Email updated to " + newEmail);
+        } catch (e2) {
+          if (user.verifyBeforeUpdateEmail) {
+            await user.verifyBeforeUpdateEmail(newEmail);
+            showToast("✓ Verification link sent to " + newEmail);
+          } else {
+            throw e2;
+          }
+        }
+        document.getElementById("ea-new-email").value = "";
+      } catch (err) {
+        showToast("Error: " + (err.message || "Could not update email"));
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "📧 Update Email"; }
+      }
     }
 
     async function changeOwnerPassword() {
