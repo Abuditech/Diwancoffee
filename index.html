@@ -2784,7 +2784,7 @@
       openAppModal("🔐 Owner Login (Firebase Auth)", `
         <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Sign in with your Firebase Owner Email &amp; Password to edit menu, banners, and live orders.</p>
         ${sec.attempts > 0 ? `<div style="font-size:11.5px;color:var(--danger);font-weight:800;margin-bottom:10px;">⚠️ Warning: ${left} attempt(s) remaining before 24-hour lock.</div>` : ""}
-        <div class="form-group"><label class="form-label">Owner Email</label><input id="owner-email-inp" type="email" class="form-input" placeholder="owner@novacoffee.com" autocomplete="email" /></div>
+        <div class="form-group"><label class="form-label">Owner Email</label><input id="owner-email-inp" type="email" class="form-input" placeholder="owner@email.com" autocomplete="email" /></div>
         <div class="form-group"><label class="form-label">Password</label><input id="owner-pass-inp" type="password" class="form-input" placeholder="••••••••" autocomplete="current-password" /></div>
         <button type="button" class="btn-accent full" id="btn-owner-login" onclick="verifyOwnerLogin()">Sign In &amp; Unlock</button>
       `);
@@ -2936,7 +2936,7 @@
       const obj = {
         id: idx >= 0 ? BANNERS[idx].id : "b-" + Date.now(),
         pill: { en: document.getElementById("be-pen").value.trim() || "SPECIAL", am: document.getElementById("be-pam").value.trim() || "ልዩ" },
-        title: { en: document.getElementById("be-ten").value.trim() || "NOVA SPECIAL", am: document.getElementById("be-tam").value.trim() || "ኖቫ ልዩ" },
+        title: { en: document.getElementById("be-ten").value.trim() || "SPECIAL OFFER", am: document.getElementById("be-tam").value.trim() || "ልዩ ቅናሽ" },
         sub: { en: document.getElementById("be-sen").value.trim(), am: document.getElementById("be-sam").value.trim() },
         cta: { en: "Order Now →", am: "አሁን ይዘዙ →" },
         catTarget: "all",
